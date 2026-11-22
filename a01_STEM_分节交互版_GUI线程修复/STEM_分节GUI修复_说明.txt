@@ -1,0 +1,21 @@
+STEM PyCharm 分节交互版（GUI 跨线程修复）
+===================================
+文件：
+  STEM_in_situ_intensity_analysis_sections_GUI_fixed.py
+  STEM_gui_worker.py
+
+用法：
+1. 两个 .py 文件一起放在以下项目文件夹：
+   X:\c02_Pycharm_code\b01_STEM_Quantification
+2. 在 PyCharm：设置 → Python → 绘图，关闭“在工具窗口中显示绘图”。
+3. 结束/重启原来的 Python Console（重要），不要再执行老版本的 TkAgg 代码。
+4. 打开新的分节文件。在同一个 Python Console 依次运行 # %% 00、01、02、03、04。
+5. 每节会在一个独立的 Python 进程里弹出 GUI 图像窗口：关闭窗口后继续下一节。
+6. 第 06 节 FFT 选区：鼠标左键拖动 → Enter 或 Confirm。Esc/Cancel 跳过。
+7. 第 14 节删除：点击红圈标记黄叉 → Enter 确认；Esc 取消。
+8. 第 15 节添加：点击大图目标附近 → 点击放大图的峰中心 → 自动拟合；Enter 退出添加。
+
+说明：
+- Python Console 主进程使用 Agg 后端（无 tkinter）；子进程独立使用 TkAgg。
+- 原子列相关数组继续保留于同一个 Python Console 的 S 字典中。
+- 由于这里没有 Windows PyCharm GUI，当前仅做了静态语法检查和无界面函数测试。
